@@ -1,0 +1,7 @@
+# Settings of the workflow "Import upstream sources (once)" (.github/workflows/import-upstream.yml).
+# Push a change to this file and the workflow starts with the lines below. Lines that start with # are not read.
+#
+#   libvlcjni_commit  the libvlcjni commit to import; the VLC commit is the one that its buildsystem/get-vlc.sh pins
+#   number            change it to start a run with unchanged settings
+libvlcjni_commit=a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21
+number=1

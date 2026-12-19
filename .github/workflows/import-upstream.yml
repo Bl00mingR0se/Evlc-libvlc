@@ -1,0 +1,80 @@
+name: Import upstream sources (once)
+
+# Imports libvlcjni and VLC from VideoLAN into this repository, as described at the top of tools/import-upstream.sh:
+# the two source trees byte for byte, the six patches of libvlcjni as commits (tag plain-eap29), then the E-VLC patches of
+# patches/vlc as commits (tag patched-eap29). It does nothing when libvlcjni/ is already here.
+#
+# STARTING IT
+#   Push a change to import-trigger.txt (it holds the settings), or Actions > "Import upstream sources (once)" > Run workflow.
+#
+# PROGRESS: the log is published, every 5 minutes and at the end, on the branch ci-import (STATUS.txt, prepare.log).
+
+on:
+  workflow_dispatch:
+    inputs:
+      libvlcjni_commit:
+        description: "libvlcjni commit to import (40 hex digits)"
+        required: true
+        default: "a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21"
+  push:
+    branches: [main]
+    paths:
+      - 'import-trigger.txt'
+
+permissions:
+  contents: write # the commits and tags go to this repository, the log to a branch
+
+concurrency:
+  group: import-upstream
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CI_LOG_BRANCH: ci-import
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Read the settings
+        id: settings
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_COMMIT: ${{ github.event.inputs.libvlcjni_commit }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then
+            commit="$IN_COMMIT"
+          else
+            commit="$(sed -n 's/^libvlcjni_commit=//p' import-trigger.txt | head -n 1 | tr -d ' \r')"
+          fi
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "libvlcjni_commit must be 40 hex digits, not '$commit'" >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "libvlcjni commit: $commit"
+
+      - name: Import
+        env:
+          LIBVLCJNI_COMMIT: ${{ steps.settings.outputs.commit }}
+        run: |
+          set -uo pipefail
+          # the log of the run is published while it goes on
+          ( while sleep 300; do JOB_STATUS=running bash .github/scripts/push-ci-log.sh running; done ) &
+          pusher=$!
+          bash tools/import-upstream.sh 2>&1 | tee "$RUNNER_TEMP/prepare.log"
+          status=${PIPESTATUS[0]}
+          kill "$pusher" 2>/dev/null || true
+          exit "$status"
+
+      - name: Publish the log
+        if: ${{ always() }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: bash .github/scripts/push-ci-log.sh finished
