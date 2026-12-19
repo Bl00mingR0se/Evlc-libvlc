@@ -37,6 +37,12 @@ on:
         default: "no"
         type: choice
         options: ["no", "yes"]
+      contribs:
+        description: "prebuilt = use the finished contribs (this repository's release, else VideoLAN's); source = build them from the sources (hours; one variant) and keep them in the release libvlc-contribs-<commit>"
+        required: true
+        default: "prebuilt"
+        type: choice
+        options: ["prebuilt", "source"]
   push:
     branches: [main]
     paths:
@@ -66,6 +72,8 @@ jobs:
       matrix: ${{ steps.read.outputs.matrix }}
       publish: ${{ steps.read.outputs.publish }}
       abis: ${{ steps.read.outputs.abis }}
+      contribs: ${{ steps.read.outputs.contribs }}
+      contribs_tag: ${{ steps.read.outputs.contribs_tag }}
     steps:
       - name: Check out the settings
         uses: actions/checkout@v4
@@ -79,17 +87,27 @@ jobs:
           IN_ABIS: ${{ github.event.inputs.abis }}
           IN_VARIANTS: ${{ github.event.inputs.variants }}
           IN_PUBLISH: ${{ github.event.inputs.publish }}
+          IN_CONTRIBS: ${{ github.event.inputs.contribs }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = workflow_dispatch ]; then
-            abis="$IN_ABIS"; variants="$IN_VARIANTS"; publish="$IN_PUBLISH"
+            abis="$IN_ABIS"; variants="$IN_VARIANTS"; publish="$IN_PUBLISH"; contribs="$IN_CONTRIBS"
           else
             file=build/build-trigger.txt
             get() { sed -n "s/^$1=//p" "$file" | head -n 1 | tr -d ' \r'; }
-            abis="$(get abis)"; variants="$(get variants)"; publish="$(get publish)"
+            abis="$(get abis)"; variants="$(get variants)"; publish="$(get publish)"; contribs="$(get contribs)"
           fi
           abis="$(printf '%s' "$abis" | tr -d ' ')"; variants="$(printf '%s' "$variants" | tr -d ' ')"
-          echo "abis=$abis variants=$variants publish=$publish"
+          contribs="$(printf '%s' "${contribs:-prebuilt}" | tr -d ' ')"
+          echo "abis=$abis variants=$variants publish=$publish contribs=$contribs"
+          case "$contribs" in prebuilt | source) ;; *) echo "contribs must be prebuilt or source" >&2; exit 1 ;; esac
+          if [ "$contribs" = source ]; then
+            # the contribs are the same for both variants (the patches do not touch contrib/): they are built once
+            case "$variants" in plain | patched) ;; *) echo "contribs=source takes one variant (plain or patched)" >&2; exit 1 ;; esac
+          fi
+          set -a; . ./upstream.env; set +a
+          echo "contribs=$contribs" >> "$GITHUB_OUTPUT"
+          echo "contribs_tag=libvlc-contribs-${VLC_CONTRIB_COMMIT:0:10}" >> "$GITHUB_OUTPUT"
           matrix="["; sep=""
           for variant in ${variants//,/ }; do
             case "$variant" in plain | patched) ;; *) echo "unknown variant '$variant'" >&2; exit 1 ;; esac
@@ -111,11 +129,32 @@ jobs:
           echo "abis=$abis" >> "$GITHUB_OUTPUT"
           echo "$matrix"
 
+      # The release that keeps the finished contribs. It is made here, before the build jobs start, so that they do not race to
+      # make it; they add their package to it when they have built it.
+      - name: Make the release for the finished contribs
+        if: ${{ steps.read.outputs.contribs == 'source' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.read.outputs.contribs_tag }}
+        run: |
+          set -euo pipefail
+          set -a; . ./upstream.env; set +a
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "the release $TAG exists"
+            exit 0
+          fi
+          cat > notes.md <<EOF
+          The finished contribs of VLC $VLC_DESCRIBE (commit $VLC_COMMIT; the last commit that changed contrib/ is $VLC_CONTRIB_COMMIT): the libraries that VLC needs (ffmpeg and the others), built from vlc/contrib of this repository in VideoLAN's Android build image with compile-libvlc.sh --package-contribs, the way VideoLAN's CI makes the package that it keeps on artifacts.videolan.org (which removes the packages of old commits). One package per CPU type, with its SHA-256 in the file of the same name ending in .sha256. The workflow "libvlc rebuild" takes them from here.
+          EOF
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Finished contribs of VLC $VLC_DESCRIBE" --notes-file notes.md
+
   build:
     name: ${{ matrix.abi }} ${{ matrix.variant }}
     needs: settings
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    # about 4 minutes with the finished contribs; building the contribs from the sources takes hours on the two cores of a runner
+    timeout-minutes: 345
 
     strategy:
       fail-fast: false
@@ -125,6 +164,8 @@ jobs:
     env:
       ABI: ${{ matrix.abi }}
       VARIANT: ${{ matrix.variant }}
+      CONTRIBS_MODE: ${{ needs.settings.outputs.contribs }}
+      CONTRIBS_TAG: ${{ needs.settings.outputs.contribs_tag }}
       CI_LOG_BRANCH: libvlc-build-${{ matrix.abi }}-${{ matrix.variant }}
       GH_TOKEN: ${{ github.token }}
 
@@ -178,6 +219,63 @@ jobs:
           [ -f src/libvlcjni/buildsystem/compile-libvlc.sh ] || { echo "the checkout has no libvlcjni/buildsystem/compile-libvlc.sh" >&2; exit 1; }
           [ -f src/libvlcjni/vlc/configure.ac ] || { echo "the checkout has no libvlcjni/vlc/configure.ac" >&2; exit 1; }
 
+      # The runner's disk is mostly full of tools that this job does not use. The build of the contribs needs the room (their
+      # sources and build folders), and the build image that is pulled next is large.
+      - name: Free disk space
+        run: |
+          df -h / | tail -n 1
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift /usr/local/.ghcup /usr/local/julia* 2>/dev/null || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          df -h / | tail -n 1
+
+      # The finished contribs of this VLC commit. VideoLAN removed its own copies (see build-in-container.sh), so the first place
+      # to look is this repository's release (made by a run with contribs=source); VideoLAN's server is the second, in case it
+      # publishes them again. They are checked before use: the SHA-256 beside the package, and that the archive lists.
+      - name: Get the finished contribs
+        if: ${{ env.CONTRIBS_MODE == 'prebuilt' }}
+        run: |
+          set -uo pipefail
+          case "$ABI" in
+            arm64-v8a)   job=android-arm64;  triplet=aarch64-linux-android ;;
+            armeabi-v7a) job=android-arm;    triplet=arm-linux-androideabi ;;
+            x86_64)      job=android-x86_64; triplet=x86_64-linux-android ;;
+            x86)         job=android-x86;    triplet=i686-linux-android ;;
+          esac
+          name="vlc-contrib-$triplet-$VLC_CONTRIB_COMMIT.tar.bz2"
+          dir="$GITHUB_WORKSPACE/src/contribs"; mkdir -p "$dir"
+          from=""
+          if gh release download "$CONTRIBS_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$name" --pattern "$name.sha256" --dir "$dir" 2> "$RUNNER_TEMP/gh.err"; then
+            if (cd "$dir" && sha256sum -c "$name.sha256") && tar tjf "$dir/$name" > /dev/null; then
+              from="the release $CONTRIBS_TAG of this repository"
+            else
+              echo "the package in the release does not check out" >&2
+              rm -f "$dir/$name"
+            fi
+          else
+            echo "no package in the release $CONTRIBS_TAG: $(head -c 300 "$RUNNER_TEMP/gh.err")"
+          fi
+          if [ -z "$from" ]; then
+            url="https://artifacts.videolan.org/vlc/$job/$name"
+            code="$(curl -sSL --retry 3 -o "$dir/$name" -w '%{http_code}' "$url" || true)"
+            if [ "$code" = 200 ] && tar tjf "$dir/$name" > /dev/null 2>&1; then
+              from="VideoLAN: $url"
+            else
+              echo "VideoLAN: HTTP $code for $url"
+              rm -f "$dir/$name"
+            fi
+          fi
+          if [ -z "$from" ]; then
+            echo "::error::There are no finished contribs of VLC commit $VLC_CONTRIB_COMMIT for $ABI: neither in the release $CONTRIBS_TAG nor on VideoLAN's server. Run this workflow with contribs=source to build them (hours) and keep them in that release."
+            exit 1
+          fi
+          echo "CONTRIBS_FILE=/work/contribs/$name" >> "$GITHUB_ENV"
+          {
+            echo "contribs file:      $name"
+            echo "contribs from:      $from"
+            echo "contribs sha256:    $(sha256sum "$dir/$name" | cut -d' ' -f1)"
+            echo "contribs bytes:     $(stat -c %s "$dir/$name")"
+          } | tee -a "$GITHUB_WORKSPACE/src/info/contribs.txt"
+
       - name: Pull the build image
         run: docker pull --platform linux/amd64 "$ANDROID_IMAGE" | tail -n 3
 
@@ -202,14 +300,36 @@ jobs:
           docker run --rm --platform linux/amd64 \
             -v "$work:/work" \
             -v "$GITHUB_WORKSPACE/ctl/build:/scripts:ro" \
-            -e VLC_CONTRIB_COMMIT -e VLC_REVISION_TEXT \
+            -e VLC_CONTRIB_COMMIT -e VLC_REVISION_TEXT -e CONTRIBS_FILE \
             -w /work/libvlcjni \
             "$ANDROID_IMAGE" \
-            bash /scripts/build-in-container.sh "$ABI" 2>&1 | tee "$RUNNER_TEMP/build.log"
+            bash /scripts/build-in-container.sh "$ABI" "$CONTRIBS_MODE" 2>&1 | tee "$RUNNER_TEMP/build.log"
           status=${PIPESTATUS[0]}
           kill "$pusher" 2>/dev/null || true
           sudo chown -R "$(id -u):$(id -g)" "$work"
           exit "$status"
+
+      # In the mode source the package of the contribs is what took the hours: it goes to the release even if the rest of the
+      # build failed (build-in-container.sh copies it as soon as it exists).
+      - name: Keep the contribs in the release
+        if: ${{ always() && env.CONTRIBS_MODE == 'source' }}
+        run: |
+          set -uo pipefail
+          dir="$GITHUB_WORKSPACE/src/out/contribs"
+          if ! ls "$dir"/vlc-contrib-*.tar.bz2 > /dev/null 2>&1; then
+            echo "the build made no package of the contribs"
+            exit 0
+          fi
+          ls -l "$dir"
+          for attempt in 1 2 3; do
+            if gh release upload "$CONTRIBS_TAG" "$dir"/vlc-contrib-* --clobber --repo "$GITHUB_REPOSITORY"; then
+              echo "kept in the release $CONTRIBS_TAG" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::the contribs could not be added to the release $CONTRIBS_TAG"
+          exit 1
 
       - name: Look at the result
         run: |
@@ -233,7 +353,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: libs-${{ matrix.abi }}-${{ matrix.variant }}
-          path: ${{ github.workspace }}/src/out
+          path: |
+            ${{ github.workspace }}/src/out
+            !${{ github.workspace }}/src/out/contribs
           retention-days: 14
           if-no-files-found: error
 

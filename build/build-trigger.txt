@@ -2,6 +2,10 @@
 # abis      CPU types, comma separated: arm64-v8a, armeabi-v7a, x86_64, x86
 # variants  plain (as VideoLAN built it: the tag plain-eap29), patched (this commit: with the E-VLC patches), or both
 # publish   yes = publish the patched package as the release libvlc-rebuilt-4.0.0-eap29 (needs arm64-v8a, armeabi-v7a, patched)
+# contribs  prebuilt = use the finished contribs (the release libvlc-contribs-<commit> of this repository, else VideoLAN's server)
+#           source   = build the contribs from vlc/contrib and keep them in that release (hours; one variant). VideoLAN removed its
+#                      own copy of the contribs of this VLC commit between 2026-12-13 and 2026-12-19, so this has to be done once
 abis=arm64-v8a
-variants=plain,patched
+variants=plain
 publish=no
+contribs=source
