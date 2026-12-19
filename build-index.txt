@@ -1,0 +1,14 @@
+1:### the image
+6:### the contribs are built from the sources (vlc/contrib) and packed for later builds
+7:### revision string of VLC: 4.0.0-dev-37538-gc84ef1eda4
+8:### compile-libvlc.sh -a arm64 --package-contribs
+393:curl: (22) The requested URL returned error: 404
+419:curl: (22) The requested URL returned error: 404
+24739:    [javac] /work/libvlcjni/vlc/contrib/contrib-android-aarch64-linux-android/bluray/src/libbluray/bdj/java/org/videolan/BDJSecurityManager.java:241: warning: [removal] AccessControlException in java.security has been deprecated and marked for removal
+24740:    [javac]         } catch (java.security.AccessControlException ex) {
+24752:    [javac]     private static void setSecurityManager(SecurityManager sm) throws Exception {
+24782:    [javac]     protected void finalize() throws IOException {
+24800:BUILD SUCCESSFUL
+39054:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm: error: a.out: No such file or directory
+39089:### the build took 916 s, status 0
+39105:### done: /work/out/arm64-v8a
