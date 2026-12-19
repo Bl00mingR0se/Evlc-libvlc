@@ -1,0 +1,27 @@
+1:### the image
+6:### the contribs are built from the sources (vlc/contrib) and packed for later builds
+7:### revision string of VLC: 4.0.0-dev-37538-evlc-g446fe9d
+8:### compile-libvlc.sh -a arm --package-contribs
+393:curl: (22) The requested URL returned error: 404
+419:curl: (22) The requested URL returned error: 404
+14605:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/cpu-a.o': not stripping symbol 'cpu_enable_armv7_counter' because it is named in a relocation
+14612:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/dct-a-8.o': not stripping symbol 'sub8x4_dct_neon' because it is named in a relocation
+14615:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/deblock-a-8.o': not stripping symbol 'deblock_h_chroma' because it is named in a relocation
+14620:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/mc-a-8.o': not stripping symbol 'memcpy_table' because it is named in a relocation
+14624:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/pixel-a-8.o': not stripping symbol 'satd_8x8_neon' because it is named in a relocation
+14628:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/predict-a-8.o': not stripping symbol 'p16weight' because it is named in a relocation
+14631:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/quant-a-8.o': not stripping symbol 'mask_2bit' because it is named in a relocation
+14637:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/dct-a-10.o': not stripping symbol 'sub8x4_dct_neon' because it is named in a relocation
+14641:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/deblock-a-10.o': not stripping symbol 'deblock_h_chroma' because it is named in a relocation
+14645:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/mc-a-10.o': not stripping symbol 'memcpy_table' because it is named in a relocation
+14648:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/pixel-a-10.o': not stripping symbol 'satd_8x8_neon' because it is named in a relocation
+14651:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/predict-a-10.o': not stripping symbol 'p16weight' because it is named in a relocation
+14659:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip: error: 'common/arm/quant-a-10.o': not stripping symbol 'mask_2bit' because it is named in a relocationlibtool: link: ( cd ".libs" && rm -f "librandom.la" && ln -s "../librandom.la" "librandom.la" )
+24750:    [javac] /work/libvlcjni/vlc/contrib/contrib-android-arm-linux-androideabi/bluray/src/libbluray/bdj/java/org/videolan/BDJSecurityManager.java:241: warning: [removal] AccessControlException in java.security has been deprecated and marked for removal
+24751:    [javac]         } catch (java.security.AccessControlException ex) {
+24763:    [javac]     private static void setSecurityManager(SecurityManager sm) throws Exception {
+24793:    [javac]     protected void finalize() throws IOException {
+24811:BUILD SUCCESSFUL
+38060:/sdk/android-sdk-linux/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm: error: a.out: No such file or directory
+38095:### the build took 847 s, status 0
+38111:### done: /work/out/armeabi-v7a
