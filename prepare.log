@@ -1,0 +1,65 @@
+### libvlcjni a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21
+### VLC c84ef1eda4f14f8b57a5b266b51c843cf51ed28b (pinned by libvlcjni)
+libvlcjni:        a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21 (2026-07-08T07:21:49+02:00) Bump vlc 4 version
+                  tree beed578662d1b9c4777bd68c628a3908ed1a1164
+VLC:              c84ef1eda4f14f8b57a5b266b51c843cf51ed28b (2026-06-13T12:57:05+02:00) CI: update the Android Docker image to use NDK29
+                  tree 0a6cf1b6c83c4e43390a780dbae1229a2f9f151f
+VLC describe:     4.0.0-dev-37538-gc84ef1eda4  /  4.0.0-dev-37538-gc84ef1eda4
+contrib commit:   c84ef1eda4f14f8b57a5b266b51c843cf51ed28b
+files:            libvlcjni 106, VLC 5472
+### commit: libvlcjni
+### commit: libvlcjni/.gitignore
+### commit: VLC
+### the six patches of libvlcjni
+  0001-compat-Workaround-sendmsg-bug-on-android.patch
+  0002-network-tls-Handle-errors-from-older-kernels.patch
+  0003-access_output-file-Add-error-dialog-for-write-open.patch
+  0004-input-es_out-set-video-exclusive.patch
+  0005-stream_ReadLine-increase-line-length-limit.patch
+  0006-input-display-discoverer-preparsers-logs.patch
+### the E-VLC patches
+  0001-preparser-hold-the-request-before-submitting-it.patch
+  0002-audio_output-apply-the-output-delay-first.patch
+  0003-aout-account-for-drained-filter-samples.patch
+  0004-aout-fix-the-stream-delay-at-rate-not-1.patch
+  0005-audio_output-stop-resampling-on-flush.patch
+  0006-audio_output-keep-clock_id-in-sync-on-seek.patch
+  0007-es_out-scale-preroll-clock-origin-by-the-rate.patch
+  0008-decoder-acknowledge-all-pause-requests.patch
+  0009-decoder-do-not-drain-the-audio-output-again-before-a-flush.patch
+  0010-android-release-the-native-window-when-closing-ASurfaceControl.patch
+  0011-demux-ogg-report-48-kHz-as-the-Opus-sample-rate.patch
+  0012-scaletempo-handle-a-NULL-block-from-the-resampler.patch
+### upstream.env
+### the new history
+  4374394 github-actions[bot]: Record the upstream facts (upstream.env)
+  e02f807 Pierre Bogdanovscky: scaletempo: handle a NULL block from the resampler
+  dfbbfac Alaric Senat: demux: ogg: report 48 kHz as the Opus sample rate
+  6335da4 Nir Halay: android: release the native window when closing ASurfaceControl
+  82a0618 Saifelden Mohamed Ismail: decoder: don't drain the audio output again before a flush
+  b630a8d Thomas Guillem: decoder: acknowledge all pause requests
+  ed4210a Ismail Degani: es_out: scale preroll clock-origin compensation by the playback rate
+  cf59654 Alexandre Janniaux: audio_output: keep clock_id in sync on seek
+  81ffd39 Alexandre Janniaux: audio_output: stop resampling on flush
+  5338839 Thomas Guillem: aout: fix the stream delay at rate != 1
+  739933a Thomas Guillem: aout: account for drained filter samples
+  8507457 Alexandre Janniaux: audio_output: apply the output delay first
+  b71d406 Michal Porubcin: preparser: hold the request before submitting it
+  850e55e Thomas Guillem: input: display discoverer/preparsers logs
+  e278480 Pierre Ynard: stream_ReadLine: increase line length limit
+  b83f759 Thomas Guillem: input: es_out: set video exclusive
+  daa0770 Soomin Lee: access_output: file: Add error dialog for write/open
+  f4a0f84 Hugo Beauzée-Luyssen: network: tls: Handle errors from older kernels
+  9d007fc Hugo Beauzée-Luyssen: compat: Workaround sendmsg bug on android
+  204a5d9 github-actions[bot]: Import VLC c84ef1eda4 into libvlcjni/vlc
+  21aa0fb github-actions[bot]: libvlcjni/.gitignore: do not ignore vlc/
+  18e816c github-actions[bot]: Import libvlcjni a8d53a9151
+  d0d19a9 Claude: Start the repository: import workflow, patches, documents
+files: libvlcjni/vlc 5472, libvlcjni 5578
+### push
+To https://github.com/Bl00mingR0se/Evlc-libvlc
+   d0d19a9..4374394  HEAD -> main
+To https://github.com/Bl00mingR0se/Evlc-libvlc
+ * [new tag]         plain-eap29 -> plain-eap29
+ * [new tag]         patched-eap29 -> patched-eap29
+### done
