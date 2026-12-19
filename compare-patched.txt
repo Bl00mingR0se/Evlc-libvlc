@@ -1,0 +1,88 @@
+=== arm64-v8a libvlc.so
+size:           published 52521416   rebuilt 52520968   (-0.00 %)
+build-id:       published 2e6cd6b794d53c176392d824c875cec735f29118   rebuilt fd412b441880cc942c42c728c547a5c954f92751
+compiler:       same: ['Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (http', 'Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/']
+segments:       same: ['0x4000']
+needed:         same: ['libEGL.so', 'libGLESv2.so', 'libandroid.so', 'libc++_shared.so', 'libc.so', 'libdl.so', 'liblog.so', 'libm.so', 'libmediandk.so']
+sections (bytes):  name  published  rebuilt  difference
+    .text          34609488   34609560        +72
+    .rodata         8177504    8176992       -512
+    .data            124132     124132         +0
+    .bss           12474328   12474328         +0
+    .eh_frame       2946388    2946408        +20
+    .dynsym          926376     926376         +0
+    .dynstr         1213761    1213761         +0
+    .rela.dyn       1899552    1899552         +0
+    .data.rel.ro    1234272    1234272         +0
+    .init_array         616        616         +0
+version strings: published ['4.0.0-dev', '4.0.0-dev-37538-gc84ef1eda4', '4.0.0-dev-37538-gc84ef1eda4f14f8b57a5b266b51c843cf51ed28b', '4.0.0-dev-37544-g6672952afc']   rebuilt ['4.0.0-dev']
+assertion messages: published 210   rebuilt 210
+exported symbols: published 37966   rebuilt 37966   in both 37966
+  only in the published library: 0 []
+  only in the rebuilt library:   0 []
+
+=== arm64-v8a libvlcjni.so
+size:           published 92968   rebuilt 92968   (+0.00 %)
+build-id:       published 50667384200d68b484a463a0f22dc1e211b6945d   rebuilt b32c1c427037da1573cbca194602a22d3fd09faf
+compiler:       same: ['Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (http', 'Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/']
+segments:       same: ['0x4000']
+needed:         same: ['libc.so', 'libdl.so', 'liblog.so', 'libm.so', 'libvlc.so']
+sections (bytes):  name  published  rebuilt  difference
+    .text             44396      44396         +0
+    .rodata            4120       4120         +0
+    .bss                408        408         +0
+    .eh_frame          7508       7508         +0
+    .dynsym            7440       7440         +0
+    .dynstr           11158      11158         +0
+    .rela.dyn           264        264         +0
+    .data.rel.ro         48         48         +0
+version strings: published []   rebuilt []
+assertion messages: published 0   rebuilt 0
+exported symbols: published 130   rebuilt 130   in both 130
+  only in the published library: 0 []
+  only in the rebuilt library:   0 []
+
+=== arm64-v8a libc++_shared.so: the same file as in the package (published 9290184 bytes, rebuilt 9290184 bytes)
+
+=== armeabi-v7a libvlc.so
+size:           published 45295804   rebuilt 45295228   (-0.00 %)
+build-id:       published 1e16829967f32fb99f259c532ed5f3c126bd49f4   rebuilt 17da30e3ad0cefb52c29d4cfe6d1717df5b85125
+compiler:       same: ['Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (http', 'Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/']
+segments:       same: ['0x4000']
+needed:         same: ['libEGL.so', 'libGLESv2.so', 'libandroid.so', 'libc++_shared.so', 'libc.so', 'libdl.so', 'liblog.so', 'libm.so', 'libmediandk.so']
+sections (bytes):  name  published  rebuilt  difference
+    .text          32205996   32205932        -64
+    .rodata         8017516    8017004       -512
+    .data            108484     108484         +0
+    .bss           12432432   12432432         +0
+    .dynsym          642096     642096         +0
+    .dynstr         1250236    1250236         +0
+    .data.rel.ro     743780     743780         +0
+    .init_array         300        300         +0
+version strings: published ['4.0.0-dev', '4.0.0-dev-37538-gc84ef1eda4', '4.0.0-dev-37538-gc84ef1eda4f14f8b57a5b266b51c843cf51ed28b', '4.0.0-dev-37544-g785dd557a5']   rebuilt ['4.0.0-dev']
+assertion messages: published 210   rebuilt 210
+exported symbols: published 39466   rebuilt 39466   in both 39466
+  only in the published library: 0 []
+  only in the rebuilt library:   0 []
+
+=== armeabi-v7a libvlcjni.so
+size:           published 60752   rebuilt 60752   (+0.00 %)
+build-id:       published 5f5e5c3cf804c47aefe1f455f9b338e952d9d618   rebuilt af9671955cdf6726bd7517f484997ae62de92454
+compiler:       same: ['Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (http', 'Linker: LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/']
+segments:       same: ['0x4000']
+needed:         same: ['libc.so', 'libdl.so', 'liblog.so', 'libm.so', 'libvlc.so']
+sections (bytes):  name  published  rebuilt  difference
+    .text             27700      27700         +0
+    .rodata            4156       4156         +0
+    .bss                192        192         +0
+    .dynsym            4976       4976         +0
+    .dynstr           11176      11176         +0
+    .data.rel.ro         24         24         +0
+version strings: published []   rebuilt []
+assertion messages: published 0   rebuilt 0
+exported symbols: published 130   rebuilt 130   in both 130
+  only in the published library: 0 []
+  only in the rebuilt library:   0 []
+
+=== armeabi-v7a libc++_shared.so: the same file as in the package (published 7422084 bytes, rebuilt 7422084 bytes)
+

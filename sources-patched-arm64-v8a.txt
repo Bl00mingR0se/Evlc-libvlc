@@ -1,0 +1,6 @@
+variant:            patched
+repository commit:  446fe9dc6ebcbf0e639e918db3294a3f42ee2d9b (R1 done, R2: build the patched libvlc for the two ARM types and publish it)
+libvlcjni:          a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21
+VLC base commit:    c84ef1eda4f14f8b57a5b266b51c843cf51ed28b
+VLC revision text:  4.0.0-dev-37538-evlc-g446fe9d
+contrib commit:     c84ef1eda4f14f8b57a5b266b51c843cf51ed28b

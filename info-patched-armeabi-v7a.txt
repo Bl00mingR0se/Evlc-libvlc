@@ -1,0 +1,9 @@
+abi:                 armeabi-v7a
+built:               2026-12-19T22:34:31Z
+NDK:                 29.0.14206865
+build took:          847 s
+contribs:            built from the sources of vlc/contrib in this run
+VLC revision string: 446fe9d
+libvlc.so: as built 45295228 bytes, delivered 45295228 bytes
+libvlcjni.so: as built 60752 bytes, delivered 60752 bytes
+libc++_shared.so: as built 7422084 bytes, delivered 7422084 bytes
