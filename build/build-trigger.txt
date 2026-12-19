@@ -1,0 +1,7 @@
+# The settings of the rebuild. Push a change to this file and the workflow "libvlc rebuild" (libvlc-build.yml) starts with them.
+# abis      CPU types, comma separated: arm64-v8a, armeabi-v7a, x86_64, x86
+# variants  plain (as VideoLAN built it: the tag plain-eap29), patched (this commit: with the E-VLC patches), or both
+# publish   yes = publish the patched package as the release libvlc-rebuilt-4.0.0-eap29 (needs arm64-v8a, armeabi-v7a, patched)
+abis=arm64-v8a
+variants=plain,patched
+publish=no
