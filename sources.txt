@@ -1,0 +1,6 @@
+variant:            plain
+repository commit:  850e55e4cedd0a1ed5774d993db9013f0bd2bd24 (input: display discoverer/preparsers logs)
+libvlcjni:          a8d53a9151d7e4a9a5dfd0a5eb1cd92669afdc21
+VLC base commit:    c84ef1eda4f14f8b57a5b266b51c843cf51ed28b
+VLC revision text:  4.0.0-dev-37538-gc84ef1eda4
+contrib commit:     c84ef1eda4f14f8b57a5b266b51c843cf51ed28b
