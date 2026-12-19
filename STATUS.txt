@@ -1,0 +1,7 @@
+stage:   finished
+job:     success
+run:     #4 (id 50546754574, attempt 1)
+commit:  446fe9dc6ebcbf0e639e918db3294a3f42ee2d9b
+time:    2026-12-19T22:43:28Z
+url:     https://github.com/Bl00mingR0se/Evlc-libvlc/actions/runs/50546754574
+build.log lines: 39105
